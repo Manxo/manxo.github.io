@@ -23,6 +23,67 @@
   <link href="../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
   <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+ <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      padding: 40px;
+    }
+
+    .center {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    select {
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 85%;
+      border-collapse: collapse;
+      margin: auto;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #eaeaea;
+    }
+
+    tr:hover {
+      background-color: #f1fdf4;
+    }
+
+    .band-container {
+      width: 100px;
+      height: 12px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      margin: auto;
+      position: relative;
+    }
+
+    .band-fill {
+      height: 100%;
+      border-radius: 5px;
+    }
+
+    .percent-label {
+      font-weight: bold;
+    }
+
+    .green { background-color: #2ecc71; }
+    .amber { background-color: #f1c40f; }
+    .red   { background-color: #e74c3c; }
+  </style>
 
   <!-- Template Main CSS File -->
   <link href="../assets/css/style.css" rel="stylesheet">
@@ -226,12 +287,91 @@
                     <td>Power BI – used for real-time visualization, interactive KPI tracking</td>
                   </tr>
                   <tr>
-                    <td>BUsiness Impact</td>
+                    <td>Business Impact</td>
                     <td>Exceeded onboarding targets across all categories; identified performance gaps by state; improved transparency, accountability, and decision-making</td>
                   </tr>
                 </tbody>
               </table>
               </p>
+
+              
+  <div class="center">
+    <label for="kpiFilter"><strong>Filter by Category:</strong></label>
+    <select id="kpiFilter" onchange="filterTable()">
+      <option value="all">Show All</option>
+      <option value="farmer">Farmers</option>
+      <option value="group">Groups</option>
+    </select>
+  </div>
+
+<table id="kpiTable">
+    <thead>
+      <tr>
+        <th>KPI</th>
+        <th>Achievement</th>
+        <th>Target</th>
+        <th>% Achieved</th>
+        <th>KPI Band</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-category="farmer">
+        <td>Onboarded Farmers</td>
+        <td>279,129</td>
+        <td>225,000</td>
+        <td class="percent-label">124%</td>
+        <td>
+          <div class="band-container">
+            <div class="band-fill" data-value="124"></div>
+          </div>
+        </td>
+      </tr>
+      <tr data-category="farmer">
+        <td>Female Farmers</td>
+        <td>231,459</td>
+        <td>180,000</td>
+        <td class="percent-label">129%</td>
+        <td>
+          <div class="band-container">
+            <div class="band-fill" data-value="129"></div>
+          </div>
+        </td>
+      </tr>
+      <tr data-category="farmer">
+        <td>Youth Farmers</td>
+        <td>279,129</td>
+        <td>225,000</td>
+        <td class="percent-label">124%</td>
+        <td>
+          <div class="band-container">
+            <div class="band-fill" data-value="124"></div>
+          </div>
+        </td>
+      </tr>
+      <tr data-category="group">
+        <td>Cooperatives</td>
+        <td>9,473</td>
+        <td>7,500</td>
+        <td class="percent-label">126%</td>
+        <td>
+          <div class="band-container">
+            <div class="band-fill" data-value="126"></div>
+          </div>
+        </td>
+      </tr>
+      <tr data-category="group">
+        <td>Mega Clusters</td>
+        <td>95</td>
+        <td>75</td>
+        <td class="percent-label">126%</td>
+        <td>
+          <div class="band-container">
+            <div class="band-fill" data-value="126"></div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
 
 
             </div>
@@ -268,6 +408,31 @@
 
   <!-- Template Main JS File -->
   <script src="../assets/js/main.js"></script>
+<script>
+    function filterTable() {
+      const filter = document.getElementById("kpiFilter").value;
+      const rows = document.querySelectorAll("#kpiTable tbody tr");
+
+      rows.forEach(row => {
+        const category = row.getAttribute("data-category");
+        row.style.display = (filter === "all" || filter === category) ? "" : "none";
+      });
+    }
+
+    // Apply dynamic width and color
+    document.querySelectorAll(".band-fill").forEach(div => {
+      const value = parseFloat(div.getAttribute("data-value"));
+      div.style.width = Math.min(value, 150) + "%"; // Clamp to 150% to avoid overflow
+
+      if (value >= 100) {
+        div.classList.add("green");
+      } else if (value >= 90) {
+        div.classList.add("amber");
+      } else {
+        div.classList.add("red");
+      }
+    });
+  </script>
 
 </body>
 
