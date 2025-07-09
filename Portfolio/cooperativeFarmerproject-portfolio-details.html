@@ -253,6 +253,83 @@
                     </tbody>
                   </table>
 
+                  <div class="center">
+                    <label for="kpiFilter"><strong>Filter by Category:</strong></label>
+                    <select id="kpiFilter" onchange="filterTable()">
+                      <option value="all">Show All</option>
+                      <option value="farmer">Farmers</option>
+                      <option value="group">Groups</option>
+                    </select>
+                  </div>
+                  <table id="kpiTable">
+                    <thead>
+                      <tr>
+                        <th>KPI</th>
+                        <th>Achievement</th>
+                        <th>Target</th>
+                        <th>% Achieved</th>
+                        <th>KPI Band</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr data-category="farmer">
+                        <td>Onboarded Farmers</td>
+                        <td>279,129</td>
+                        <td>225,000</td>
+                        <td class="percent-label">124%</td>
+                        <td>
+                          <div class="band-container">
+                            <div class="band-fill" data-value="124"></div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-category="farmer">
+                        <td>Female Farmers</td>
+                        <td>231,459</td>
+                        <td>180,000</td>
+                        <td class="percent-label">129%</td>
+                        <td>
+                          <div class="band-container">
+                            <div class="band-fill" data-value="129"></div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-category="farmer">
+                        <td>Youth Farmers</td>
+                        <td>279,129</td>
+                        <td>225,000</td>
+                        <td class="percent-label">124%</td>
+                        <td>
+                          <div class="band-container">
+                            <div class="band-fill" data-value="124"></div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-category="group">
+                        <td>Cooperatives</td>
+                        <td>9,473</td>
+                        <td>7,500</td>
+                        <td class="percent-label">126%</td>
+                        <td>
+                          <div class="band-container">
+                            <div class="band-fill" data-value="126"></div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr data-category="group">
+                        <td>Mega Clusters</td>
+                        <td>95</td>
+                        <td>75</td>
+                        <td class="percent-label">126%</td>
+                        <td>
+                          <div class="band-container">
+                            <div class="band-fill" data-value="126"></div>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
             <h5><strong>Key State Highlights:</strong></h5>
             <ul>
               <li>Kaduna: 393% above target (over-delivery hotspot)</li>
@@ -293,86 +370,6 @@
                 </tbody>
               </table>
               </p>
-
-              
-  <div class="center">
-    <label for="kpiFilter"><strong>Filter by Category:</strong></label>
-    <select id="kpiFilter" onchange="filterTable()">
-      <option value="all">Show All</option>
-      <option value="farmer">Farmers</option>
-      <option value="group">Groups</option>
-    </select>
-  </div>
-
-<table id="kpiTable">
-    <thead>
-      <tr>
-        <th>KPI</th>
-        <th>Achievement</th>
-        <th>Target</th>
-        <th>% Achieved</th>
-        <th>KPI Band</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr data-category="farmer">
-        <td>Onboarded Farmers</td>
-        <td>279,129</td>
-        <td>225,000</td>
-        <td class="percent-label">124%</td>
-        <td>
-          <div class="band-container">
-            <div class="band-fill" data-value="124"></div>
-          </div>
-        </td>
-      </tr>
-      <tr data-category="farmer">
-        <td>Female Farmers</td>
-        <td>231,459</td>
-        <td>180,000</td>
-        <td class="percent-label">129%</td>
-        <td>
-          <div class="band-container">
-            <div class="band-fill" data-value="129"></div>
-          </div>
-        </td>
-      </tr>
-      <tr data-category="farmer">
-        <td>Youth Farmers</td>
-        <td>279,129</td>
-        <td>225,000</td>
-        <td class="percent-label">124%</td>
-        <td>
-          <div class="band-container">
-            <div class="band-fill" data-value="124"></div>
-          </div>
-        </td>
-      </tr>
-      <tr data-category="group">
-        <td>Cooperatives</td>
-        <td>9,473</td>
-        <td>7,500</td>
-        <td class="percent-label">126%</td>
-        <td>
-          <div class="band-container">
-            <div class="band-fill" data-value="126"></div>
-          </div>
-        </td>
-      </tr>
-      <tr data-category="group">
-        <td>Mega Clusters</td>
-        <td>95</td>
-        <td>75</td>
-        <td class="percent-label">126%</td>
-        <td>
-          <div class="band-container">
-            <div class="band-fill" data-value="126"></div>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
 
             </div>
           </div>
