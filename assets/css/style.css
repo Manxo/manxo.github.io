@@ -32,23 +32,66 @@ h5,
 h6 {
   font-family: "Raleway", sans-serif;
 }
-table {
-      width: 60%;
-      border-collapse: collapse;
-      margin: 30px auto;
-      font-family: Arial, sans-serif;
+   td strong {
+      color: green;
+  }
+
+  
+    .center {
       text-align: center;
+      margin-bottom: 20px;
     }
+
+    select {
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 85%;
+      border-collapse: collapse;
+      margin: auto;
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
     th, td {
       border: 1px solid #ddd;
       padding: 10px;
+      text-align: center;
     }
+
     th {
       background-color: #f2f2f2;
     }
-    td strong {
-      color: green;
+
+    tr:hover {
+      background-color: #f1fdf4;
     }
+
+    .band-container {
+      width: 100px;
+      height: 12px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      margin: auto;
+      position: relative;
+    }
+
+    .band-fill {
+      height: 100%;
+      border-radius: 5px;
+    }
+
+    .percent-label {
+      font-weight: bold;
+    }
+
+    .green { background-color: #2ecc71; }
+    .amber { background-color: #f1c40f; }
+    .red   { background-color: #e74c3c; }
+
     
 /*--------------------------------------------------------------
 # Back to top button
