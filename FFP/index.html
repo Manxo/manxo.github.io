@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FFP YP Attendance Portal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Login -->
+<section id="login" class="login">
+  <div class="hero">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span>Ethnocentrique <small>foundation</small></div>
+    <div class="hero-copy">
+      <p class="prog">Fashion Future Program (FFP)</p>
+      <h1>YP Attendance Portal</h1>
+      <p class="lede">Check your daily attendance records and confirm if they have been uploaded.</p>
+    </div>
+  </div>
+
+  <div class="panel-r">
+    <form id="login-form" class="card" novalidate onsubmit="return false">
+      <h2>Check your attendance</h2>
+      <label class="lbl" for="email">Email address</label>
+      <div class="field"><span class="ico" aria-hidden="true">✉</span>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.org" required>
+      </div>
+      <p class="hint">Use the email address registered with the programme.</p>
+      <button class="btn-primary" id="login-btn" type="submit">Check Attendance</button>
+      <p id="login-err" class="err" role="alert"></p>
+      <p id="demo-hint" class="demo" hidden>Demo mode: try <b>yp@demo.org</b> or <b>admin@demo.org</b></p>
+    </form>
+    <div class="help"><span class="help-i" aria-hidden="true">i</span>
+      <div><b>Need help?</b><br>Contact your MCP or the MERL Team through the official FFP channels.</div></div>
+  </div>
+</section>
+
+<!-- YP view -->
+<div id="yp" hidden>
+  <header class="topbar">
+    <span class="title"><b>FFP</b> | YP Attendance Portal</span>
+    <button class="btn" data-action="refresh">↻ Refresh</button>
+    <button class="btn" data-action="signout">Sign out</button>
+  </header>
+  <main id="yp-main" class="wrap"></main>
+</div>
+
+<!-- Admin view -->
+<div id="admin" class="shell" hidden>
+  <aside class="side" id="side">
+    <div class="brandline"><span class="logo">▦</span><span>FFP Attendance<small>(Admin Dashboard)</small></span></div>
+    <div id="nav"></div>
+    <button class="nav out" data-action="signout">Sign out</button>
+  </aside>
+  <div class="scrim" data-action="menu"></div>
+  <div>
+    <header class="topbar only-mobile">
+      <button class="icon-btn" data-action="menu" aria-label="Open menu">☰</button>
+      <span class="title"><b>FFP</b> | Admin</span>
+    </header>
+    <main id="admin-main" class="main"></main>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+<script>
+  // If a file is missing, say so instead of failing silently.
+  if (typeof CONFIG === 'undefined' || typeof demoData === 'undefined' || typeof signOut === 'undefined') {
+    document.getElementById('login-err').textContent =
+      'Some files did not load. Keep index.html, styles.css, config.js, demo.js and app.js together in the same folder.';
+  }
+</script>
+</body>
+</html>
