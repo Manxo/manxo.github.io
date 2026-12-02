@@ -3,7 +3,8 @@
    columns never means touching the front end. */
 const CONFIG = {
   // Web app URL from Apps Script (Deploy > Manage deployments), ending in /exec.
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyaq4pErBIXpHinWr07aTA-W_Z0m8Qb5kvNuKSEKBwBaaP9VS_zAfSCCTaqy1V4I-__GQ/exec',
+  // While this still says YOUR_..., the app runs on sample data (demo mode).
+  SCRIPT_URL: 'YOUR_APPS_SCRIPT_WEB_APP_URL',
 
   // Attendance periods shown in the "Select Period" dropdown. First one is the default.
   PERIODS: [
