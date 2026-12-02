@@ -165,3 +165,67 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .rbar i{display:block;height:10px;border-radius:5px;background:var(--orange);min-width:2px}
 .rbar b{text-align:right;font-weight:600}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.panels2{grid-template-columns:1fr}}
+
+/* ================= Responsive (all pages) ================= */
+html{-webkit-text-size-adjust:100%}
+svg,img{max-width:100%}
+/* Grid children may shrink below their content, so wide tables scroll inside their own box
+   instead of stretching the whole page. */
+.login{grid-template-columns:minmax(0,1fr)}
+.wrap,.tiles{grid-template-columns:minmax(0,1fr)}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shell{grid-template-columns:250px minmax(0,1fr)}
+.shell>div,.card,.tile,.panels>*,.panels2>*,.metrics>*,.stack>*,.wrap>*{min-width:0}
+.panels,.panels2{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tbl{max-width:100%;-webkit-overflow-scrolling:touch}
+.tbl.fit th,.tbl.fit td{white-space:normal}
+.tbl.fit td:first-child{white-space:nowrap}
+.swipe{display:none;color:var(--muted);font-size:12.5px;margin:8px 2px 0}
+body.nav-open{overflow:hidden}
+
+@media(min-width:900px){.login{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(max-width:1100px){.panels,.panels2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .side{height:100vh;height:100dvh;overflow-y:auto}
+  .main{padding:14px}
+}
+@media(max-width:700px){
+  /* 16px inputs stop iPhones zooming in on focus */
+  input,select,.search,.filters input[type=date]{font-size:16px}
+  select,.search,.filters input[type=date]{min-height:42px}
+  .filters input[type=date]{-webkit-appearance:none;appearance:none}
+  .btn{min-height:40px}
+  .topbar{flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .topbar .title{font-size:16px;flex:1 1 auto}
+  .wrap{padding:12px 12px 32px}
+  .main{padding:12px}
+  .card{padding:14px}
+  .head{flex-direction:column;align-items:flex-start}
+  .head h1{font-size:22px}
+  .head-actions{width:100%;justify-content:space-between}
+  .filters{padding:12px;gap:8px}
+  .filters label{flex:1 1 100%}
+  .filters label.half{flex:1 1 calc(50% - 4px)}
+  .filters .btn{flex:1 1 100%}
+  .profile .kv span:first-child{min-width:0;flex:0 0 100%;font-size:13px}
+  .tile{padding:12px;gap:10px}
+  .tile .big,.kpi .big{font-size:24px}
+  .tile .ico{font-size:22px}
+  th,td{padding:9px 8px;font-size:14px}
+  .chip{font-size:12.5px;padding:2px 8px}
+  .tbl.fit .chip{white-space:normal}
+  .tbl.wide th:first-child,.tbl.wide td:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
+  .swipe{display:block}
+  .rbar{grid-template-columns:84px 1fr 40px}
+  .donut-wrap{justify-content:flex-start}
+  .brand{flex-wrap:wrap;font-size:18px}
+  .hero h1{overflow-wrap:anywhere}
+}
+@media(max-width:560px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.hide-sm{display:none}}
+@media(max-width:700px){.rbar{grid-template-columns:96px 1fr 40px}}
+@media(min-width:701px) and (max-width:1100px){.filters .search{flex:1 1 100%}}

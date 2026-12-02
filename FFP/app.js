@@ -78,8 +78,8 @@ const adminSelects = () => {
 const filterBar = (withSearch, admin) => `<div class="card filters">
   ${withSearch ? `<input class="search" id="q" type="search" placeholder="Search…" value="${esc(S.q)}" aria-label="Search">` : ''}
   ${admin ? adminSelects() : ''}
-  <label>From<input type="date" id="f-from" value="${S.from}" min="${S.period.start}" max="${S.period.end}"></label>
-  <label>To<input type="date" id="f-to" value="${S.to}" min="${S.period.start}" max="${S.period.end}"></label>
+  <label class="half">From<input type="date" id="f-from" value="${S.from}" min="${S.period.start}" max="${S.period.end}"></label>
+  <label class="half">To<input type="date" id="f-to" value="${S.to}" min="${S.period.start}" max="${S.period.end}"></label>
   <button class="btn" data-action="clear-dates">${admin ? 'Clear filters' : 'Clear dates'}</button>
   <span class="hint" id="range-note">${S.from && S.to && S.from > S.to ? '“From” is after “To”, so nothing matches.' : ''}</span></div>`;
 
@@ -109,7 +109,8 @@ $('#login-form').addEventListener('submit', async e => {
 
 function signOut() {
   try { sessionStorage.removeItem('ffp_email'); } catch {}
-  S.data = null; S.from = S.to = ''; S.mcp = S.yp = ''; S.sub = 'yp'; $('#email').value = '';
+  S.data = null; S.from = S.to = ''; S.mcp = S.yp = ''; S.sub = 'yp';
+  document.body.classList.remove('nav-open'); $('#email').value = '';
   $('#yp-main').innerHTML = ''; $('#admin-main').innerHTML = '';
   ['#yp', '#admin'].forEach(s => $(s).hidden = true);
   $('#login').hidden = false;
@@ -132,7 +133,7 @@ function recordsTable(code, dys) {
       : has(code, d.date, s) ? UP : NO;
     return `<tr><td>${fmt(d.date)}</td><td class="c">${cell('AM')}</td><td class="c">${cell('PM')}</td></tr>`;
   }).join('');
-  return `<div class="tbl"><table><thead><tr><th>Date</th><th class="c">${CONFIG.SESSIONS.AM}</th><th class="c">${CONFIG.SESSIONS.PM}</th></tr></thead>
+  return `<div class="tbl fit"><table><thead><tr><th>Date</th><th class="c">${CONFIG.SESSIONS.AM}</th><th class="c">${CONFIG.SESSIONS.PM}</th></tr></thead>
     <tbody>${rows || '<tr><td colspan="3" class="empty">No days in this range yet.</td></tr>'}</tbody></table></div>`;
 }
 
@@ -140,7 +141,7 @@ function summaryTable(code, dys) {
   const sc = dys.filter(d => d.on), exp = sc.length * 2;
   const am = sc.filter(d => has(code, d.date, 'AM')).length, pm = sc.filter(d => has(code, d.date, 'PM')).length;
   const row = (l, up, tot) => `<tr><td>${l}</td><td class="r">${up}</td><td class="r">${tot - up}</td><td class="r">${pct(up, tot)}%</td></tr>`;
-  return `<div class="tbl"><table><thead><tr><th>Session</th><th class="r">Uploaded</th><th class="r">Missing</th><th class="r">Rate</th></tr></thead>
+  return `<div class="tbl fit"><table><thead><tr><th>Session</th><th class="r">Uploaded</th><th class="r">Missing</th><th class="r">Rate</th></tr></thead>
     <tbody>${row(CONFIG.SESSIONS.AM, am, sc.length)}${row(CONFIG.SESSIONS.PM, pm, sc.length)}${row('Overall', am + pm, exp)}</tbody></table></div>
     <p class="hint">${dys.length - sc.length} day(s) in this range had no attendance expected.</p>`;
 }
@@ -225,8 +226,8 @@ const MCP_COLS = [['MCP', r => esc(r.mcp)], ['YPs', r => r.yps, 'r'], [CONFIG.SE
   ['Uploaded', r => r.up, 'r'], ['Missing', r => r.miss, 'r'], ['Rate', r => r.rate + '%', 'r']];
 const REC_COLS = [['Date', r => fmt(r.date)], ['YP Code', r => esc(r.code)], ['Name', r => esc(r.name)], ['Session', r => esc(r.session)]];
 
-const tableHTML = (cols, rows) => rows.length ? `<div class="tbl"><table><thead><tr>${cols.map(c => `<th class="${c[2] || ''}">${c[0]}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c[2] || ''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="empty">No matching records.</p>';
+const tableHTML = (cols, rows) => rows.length ? `<div class="tbl wide"><table><thead><tr>${cols.map(c => `<th class="${c[2] || ''}">${c[0]}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c[2] || ''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${cols.length > 3 ? '<p class="swipe">Swipe sideways to see more columns →</p>' : ''}` : '<p class="empty">No matching records.</p>';
 const limited = (cols, rows) => tableHTML(cols, rows.slice(0, 300)) + (rows.length > 300 ? `<p class="hint">Showing 300 of ${n(rows.length)}. Use search or the filters to narrow down.</p>` : '');
 
 function renderAdmin() {
@@ -261,13 +262,13 @@ function metricsHTML(c, t) {
 }
 
 function trendChart(c) {
-  const { sc, byDate, yps } = c, W = 600, H = 230, L = 40, R = 26, T = 10, B = 28, k = sc.length;
+  const { sc, byDate, yps } = c, narrow = window.innerWidth < 600, W = narrow ? 340 : 600, H = narrow ? 210 : 230, L = 40, R = 26, T = 10, B = 28, k = sc.length;
   if (!k) return '<p class="empty">No days in this range yet.</p>';
   const X = i => L + (k > 1 ? i * (W - L - R) / (k - 1) : 0);
   const Y = v => T + (100 - v) / 100 * (H - T - B);
   const line = sc.map((d, i) => [X(i), Y(Math.min(100, pct(byDate[d.date] || 0, yps.length * 2)))].join(',')).join(' ');
   const grid = [0, 20, 40, 60, 80, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e6ea"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#66707a">${v}%</text>`).join('');
-  const step = Math.max(1, Math.ceil(k / 8));
+  const step = Math.max(1, Math.ceil(k / (narrow ? 5 : 8)));
   const xl = sc.map((d, i) => i % step ? '' : `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#66707a">${short(d.date)}</text>`).join('');
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily upload rate">${grid}
     <polygon points="${L},${Y(0)} ${line} ${X(k - 1)},${Y(0)}" fill="#f26b0f" opacity=".15"/>
@@ -340,6 +341,12 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; drawAdminList(); } });
+
+let wasNarrow = window.innerWidth < 600;
+window.addEventListener('resize', () => {
+  const now = window.innerWidth < 600;
+  if (now !== wasNarrow) { wasNarrow = now; if (S.data && S.data.role === 'admin' && S.tab === 'dashboard') renderAdminData(); }
+});
 
 // Stay signed in across page refreshes within the same browser tab.
 try { const saved = sessionStorage.getItem('ffp_email'); if (saved) login(saved).catch(signOut); } catch {}
