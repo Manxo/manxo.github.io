@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Blog desk | Yahaya Yusuf Danladi</title>
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body class="admin-page">
+  <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">Y</span><span>Yahaya Yusuf Danladi<small>Blog desk</small></span></a><nav><a href="blogmain.html">View blog ↗</a><a href="../index.html">Portfolio</a></nav></header>
+  <main class="admin-main">
+    <section id="login-panel" class="login-card"><p class="eyebrow">PRIVATE AREA</p><h1>Welcome back<span class="accent-dot">.</span></h1><p>Sign in to write, edit and publish notes.</p><form id="login-form"><label for="email">Admin email</label><input id="email" name="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required><button class="button" type="submit">Sign in <span>→</span></button><p class="form-message" id="login-message" role="status"></p></form></section>
+    <section id="dashboard" hidden>
+      <div class="admin-heading"><div><p class="eyebrow">YOUR NOTEBOOK</p><h1>Blog desk<span class="accent-dot">.</span></h1><p>Draft a new note or make a change to something you’ve published.</p></div><button id="logout" class="button button-outline" type="button">Sign out</button></div>
+      <div class="admin-layout"><section class="editor-card"><div class="editor-heading"><div><p class="eyebrow">POST EDITOR</p><h2 id="editor-title">Write a new note</h2></div><button id="reset-form" class="quiet-button" type="button">Clear form</button></div>
+        <form id="post-form">
+          <input id="post-id" type="hidden">
+          <label for="title">Title</label><input id="title" name="title" maxlength="160" required placeholder="A clear, useful title">
+          <div class="form-columns"><div><label for="category">Topic</label><input id="category" name="category" maxlength="60" placeholder="e.g. Power BI"></div><div><label for="date">Date</label><input id="date" name="date" type="date" required></div></div>
+          <label for="excerpt">Short introduction</label><textarea id="excerpt" name="excerpt" rows="3" maxlength="400" required placeholder="What will readers learn?"></textarea>
+          <label for="content">Article</label><textarea id="content" name="content" rows="12" maxlength="40000" required placeholder="Write your article here. Leave a blank line between paragraphs."></textarea>
+          <label for="image-file">Cover image <span class="label-note">Optional · JPG, PNG, WebP or GIF · up to 5 MB</span></label><input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><input id="image" type="hidden"><div id="image-preview" class="image-preview" hidden></div>
+          <label class="check-row"><input id="published" type="checkbox" checked><span>Publish this note</span></label>
+          <p class="form-message" id="save-message" role="status"></p><button class="button" type="submit" id="save-button">Save note <span>→</span></button>
+        </form>
+      </section><aside class="post-list-card"><div class="editor-heading"><div><p class="eyebrow">YOUR POSTS</p><h2>Notebook</h2></div><span id="post-count" class="post-count">0</span></div><div id="admin-post-list" class="admin-post-list"><p class="muted">Loading posts…</p></div></aside></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
