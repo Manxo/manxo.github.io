@@ -9,7 +9,7 @@ const short = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day:
 const weekday = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const n = x => x.toLocaleString('en-GB');
-const DEMO = CONFIG.SCRIPT_URL.startsWith('YOUR_');
+const DEMO = CONFIG.SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbyaq4pErBIXpHinWr07aTA-W_Z0m8Qb5kvNuKSEKBwBaaP9VS_zAfSCCTaqy1V4I-__GQ/exec');
 const S = { data: null, idx: null, email: '', updated: 0, period: CONFIG.PERIODS[0], from: '', to: '', tab: '', sub: 'yp', mcp: '', yp: '', c: null, q: '' };
 
 /* ---------- data helpers ---------- */
