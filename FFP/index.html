@@ -29,7 +29,6 @@
       <p class="hint">Use the email address registered with the programme.</p>
       <button class="btn-primary" id="login-btn" type="submit">Check Attendance</button>
       <p id="login-err" class="err" role="alert"></p>
-      <p id="demo-hint" class="demo" hidden>Demo mode: try <b>yp@demo.org</b> or <b>admin@demo.org</b></p>
     </form>
     <div class="help"><span class="help-i" aria-hidden="true">i</span>
       <div><b>Need help?</b><br>Contact your MCP or the MERL Team through the official FFP channels.</div></div>
@@ -51,7 +50,6 @@
   <aside class="side" id="side">
     <div class="brandline"><span class="logo">▦</span><span>FFP Attendance<small>(Admin Dashboard)</small></span></div>
     <div id="nav"></div>
-    <button class="nav out" data-action="signout">Sign out</button>
   </aside>
   <div class="scrim" data-action="menu"></div>
   <div>
@@ -64,13 +62,12 @@
 </div>
 
 <script src="config.js"></script>
-<script src="demo.js"></script>
 <script src="app.js"></script>
 <script>
   // If a file is missing, say so instead of failing silently.
-  if (typeof CONFIG === 'undefined' || typeof demoData === 'undefined' || typeof signOut === 'undefined') {
+  if (typeof CONFIG === 'undefined' || typeof signOut === 'undefined') {
     document.getElementById('login-err').textContent =
-      'Some files did not load. Keep index.html, styles.css, config.js, demo.js and app.js together in the same folder.';
+      'Some files did not load. Keep index.html, styles.css, config.js and app.js together in the same folder.';
   }
 </script>
 </body>

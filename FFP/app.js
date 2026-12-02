@@ -9,12 +9,10 @@ const short = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day:
 const weekday = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const n = x => x.toLocaleString('en-GB');
-const DEMO = CONFIG.SCRIPT_URL.startsWith('https://script.google.com/macros/s/AKfycbyaq4pErBIXpHinWr07aTA-W_Z0m8Qb5kvNuKSEKBwBaaP9VS_zAfSCCTaqy1V4I-__GQ/exec');
 const S = { data: null, idx: null, email: '', updated: 0, period: CONFIG.PERIODS[0], from: '', to: '', tab: '', sub: 'yp', mcp: '', yp: '', c: null, q: '' };
 
 /* ---------- data helpers ---------- */
 async function fetchData(email, refresh) {
-  if (DEMO) return demoData(email);
   const r = await fetch(CONFIG.SCRIPT_URL + '?email=' + encodeURIComponent(email) + (refresh ? '&refresh=1' : ''));
   return r.json();
 }
@@ -84,8 +82,6 @@ const filterBar = (withSearch, admin) => `<div class="card filters">
   <span class="hint" id="range-note">${S.from && S.to && S.from > S.to ? '“From” is after “To”, so nothing matches.' : ''}</span></div>`;
 
 /* ---------- login ---------- */
-$('#demo-hint').hidden = !DEMO;
-
 async function login(email) {
   const d = await fetchData(email);
   if (d.error) throw new Error(d.error);
@@ -234,7 +230,7 @@ function renderAdmin() {
   $('#nav').innerHTML = NAV.map(([k, l]) => `<button class="nav ${S.tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('');
   const [t, sub] = TITLES[S.tab];
   $('#admin-main').innerHTML = `<div class="head"><div><h1>${t}</h1><div class="muted">${sub}</div></div>
-    <div class="head-actions">${stamp()}<button class="btn" data-action="refresh">↻ Refresh</button></div></div>
+    <div class="head-actions">${stamp()}<button class="btn" data-action="refresh">↻ Refresh</button><button class="btn" data-action="signout">Sign out</button></div></div>
     ${S.tab === 'dashboard' ? `<div class="tabs" role="tablist">
       <button class="${S.sub === 'yp' ? 'on' : ''}" data-sub="yp">YPs</button>
       <button class="${S.sub === 'mcp' ? 'on' : ''}" data-sub="mcp">MCPs</button></div>` : ''}
