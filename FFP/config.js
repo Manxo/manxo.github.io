@@ -8,7 +8,7 @@ const CONFIG = {
 
   // Attendance periods shown in the "Select Period" dropdown. First one is the default.
   PERIODS: [
-    { label: '16 Sept – 16 Oct 2024', start: '2026-09-16', end: '2026-12-16' },
+    { label: '16 Sept – 16 Oct 2026', start: '2026-09-16', end: '2026-10-16' },
   ],
 
   // Days with no attendance expected. 0 = Sunday, 1 = Monday ... 6 = Saturday.
